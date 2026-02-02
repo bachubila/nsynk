@@ -8,13 +8,21 @@
  * @module
  */
 
+import type * as clips from "../clips.js";
+import type * as devices from "../devices.js";
+import type * as stash from "../stash.js";
+
 import type {
   ApiFromModules,
   FilterApi,
   FunctionReference,
 } from "convex/server";
 
-declare const fullApi: ApiFromModules<{}>;
+declare const fullApi: ApiFromModules<{
+  clips: typeof clips;
+  devices: typeof devices;
+  stash: typeof stash;
+}>;
 
 /**
  * A utility for referencing Convex functions in your app's public API.

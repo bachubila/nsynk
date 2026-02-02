@@ -1,7 +1,13 @@
-import { collections, objects, teams, predicates } from "friendly-words";
-export function generate_slug() {
-  const words = collections.concat(objects).concat(teams).concat(predicates);
-  const word1 = words[Math.floor(Math.random() * words.length)];
-  const word2 = words[Math.floor(Math.random() * words.length)];
-  return `${word1}-${word2}`;
+import { collections, objects } from "friendly-words";
+
+export function generateSlug() {
+  const a = collections[cryptoRandom(collections.length)];
+  const b = objects[cryptoRandom(objects.length)];
+  return `${a}-${b}`;
+}
+
+function cryptoRandom(max: number) {
+  const buf = new Uint32Array(1);
+  crypto.getRandomValues(buf);
+  return buf[0] % max;
 }
