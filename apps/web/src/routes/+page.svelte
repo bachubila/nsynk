@@ -81,7 +81,8 @@
         >
           GitHub
         </a>
-        <Button size="sm">Get Started</Button>
+
+        <Button size="sm" href="/stash">Get Started</Button>
       </div>
     </div>
   </nav>
@@ -192,7 +193,7 @@
         </p>
       </div>
 
-      <div class="grid gap-6 md:grid-cols-3">
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 max-w-3xl mx-auto">
         {#each primitives as p}
           <Card class="p-6">
             <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-primary-foreground text-xl font-bold">
