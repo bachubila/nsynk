@@ -25,17 +25,14 @@ export const create_stash = mutation({
     one_time: v.boolean(),
   },
   handler: async (ctx, args) => {
-    const device_id: Id<"devices"> = await ctx.runMutation(
-      api.devices.register_device,
-      {
-        device_id: args.device_id.trim(),
-      },
-    );
+    await ctx.runMutation(api.devices.register_device, {
+      device_id: args.device_id.trim(),
+    });
     const slug = generateSlug();
 
     const stash_id = await ctx.db
       .insert("stashes", {
-        owner_device_id: device_id,
+        owner_device_id: args.device_id.trim(),
         one_time: args.one_time,
       })
       .then(async (s) => {
@@ -55,6 +52,8 @@ export const get_all_stashes_with_slug = mutation({
     device_id: v.string(),
   },
   handler: async (ctx, { device_id }) => {
+    console.log("Device ID:", device_id);
+
     const stashes = await ctx.db
       .query("stashes")
       .withIndex("by_owner", (q) => q.eq("owner_device_id", device_id))

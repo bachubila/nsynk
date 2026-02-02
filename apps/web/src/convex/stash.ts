@@ -1,5 +1,6 @@
 import { v, ConvexError } from "convex/values";
 import { internalQuery, mutation } from "./_generated/server";
+import { generateSlug } from "../lib/hooks/slug";
 
 export const delete_stash_slug_and_clips = mutation({
   args: {
@@ -79,5 +80,35 @@ export const get_and_attach_slug = internalQuery({
     if (!slug) throw new ConvexError("SLUG_NOT_FOUND");
 
     return { ...stash, slug: slug.slug };
+  },
+});
+
+export const create_new = mutation({
+  args: { caller_device_id: v.string(), one_time: v.boolean() },
+  handler: async (ctx, args) => {
+    console.log("Creating new stash with device: ", args.caller_device_id);
+    const stash_id = await ctx.db.insert("stashes", {
+      owner_device_id: args.caller_device_id,
+      one_time: args.one_time,
+    });
+
+    // create a new slug for the stash
+    const new_slug = generateSlug();
+    await ctx.db.insert("slugs", {
+      slug: new_slug,
+      stash_id,
+    });
+
+    // insert new system clip
+    await ctx.db.insert("clip_items", {
+      stash_id,
+      system_clip: true,
+      clip: {
+        type: "text",
+        content:
+          "Welcome to your new stash, it is available at /stash/" + new_slug,
+      },
+    });
+    return { stash_id };
   },
 });

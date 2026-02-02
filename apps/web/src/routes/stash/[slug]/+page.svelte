@@ -60,7 +60,7 @@
           id: clip._id as string,
           clipType: clip.clip.type,
           content: clip.clip.type === "text" ? clip.clip.content : "Empty clip",
-          type: "user" as "user" | "system" | "assistant",
+          type: clip.system_clip ? "system" : "user",
           timestamp: new Date(clip._creationTime),
           fileName:
             clip.clip.type !== "text" ? clip.clip.file_name : "Unnamed file",
@@ -81,15 +81,12 @@
   });
 </script>
 
-<div class="flex flex-col h-full">
-  <ChatMessages
-    {messages}
-    {loading}
-    emptyMessage="This stash is empty. Add your first clip to get started!"
-  />
-
-  <ChatInput
-    placeholder="Type your message or add a clip..."
-    disabled={loading}
-  />
+<div class="flex flex-col h-full w-full">
+  <div class="flex-1 overflow-hidden">
+    <ChatMessages
+      {messages}
+      {loading}
+      emptyMessage="This stash is empty. Add your first clip to get started!"
+    />
+  </div>
 </div>
