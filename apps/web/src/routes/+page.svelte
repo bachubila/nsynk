@@ -87,10 +87,10 @@
   </nav>
 
   <!-- Hero -->
-  <section class="relative overflow-hidden px-4 pt-16">
+  <section class="relative overflow-hidden px-4 py-6">
     <div class="mx-auto max-w-6xl">
       <div class="flex flex-col items-center text-center">
-        <Badge variant="secondary" class="mb-6">
+        <Badge variant="outline" >
           Networked SYNC Kernel
         </Badge>
         <h1 class="max-w-3xl text-4xl font-bold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
@@ -104,7 +104,7 @@
         </p>
 
         <!-- Terminal Demo -->
-        <div class="mt-12 w-full max-w-3xl">
+        <div class="mt-6 w-full max-w-3xl">
           <Tabs value="push">
             <TabsList class="grid w-full grid-cols-2">
               <TabsTrigger value="push">Push</TabsTrigger>
@@ -304,7 +304,7 @@
         </p>
       </div>
 
-      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 max-w-3xl mx-auto">
         <Card class="p-6 text-center">
           <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
             <svg class="h-6 w-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -317,12 +317,6 @@
           <p class="mt-2 text-xs text-muted-foreground">Registers a stash</p>
         </Card>
 
-        <div class="flex items-center justify-center">
-          <svg class="h-8 w-8 text-muted-foreground/50 rotate-90 md:rotate-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
-        </div>
-
         <Card class="p-6 text-center">
           <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
             <svg class="h-6 w-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -333,12 +327,6 @@
           <h3 class="font-semibold">Slug</h3>
           <p class="mt-2 text-xs text-muted-foreground">Shared state channel</p>
         </Card>
-
-        <div class="flex items-center justify-center">
-          <svg class="h-8 w-8 text-muted-foreground/50 rotate-90 md:rotate-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
-        </div>
 
         <Card class="p-6 text-center md:col-span-2 lg:col-span-1">
           <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
