@@ -23,6 +23,8 @@
         } | {
             type: "image" | "document" | "video" | "audio";
             file_size_bytes: number;
+						file_hash: string;
+						file_name: string;
             file_url: string;
             file_key: string;
         };
@@ -33,8 +35,33 @@
     one_time: boolean;
 }|undefined
 	>(undefined);
-	let loading = $derived(stashData === undefined);
+	let loading = $derived.by(() => stashData === undefined);
 	let messages = $state<Message[]>([]);
+
+	onMount(async () => {
+		try {
+			const device = await getOrCreateDeviceId();
+			const slug = page.params.slug
+			
+			if (device && slug) {
+				const result = await client.mutation(api.clips.get_by_slug, { slug, caller_device_id: device.deviceId });
+				stashData = result;
+				
+				messages = result.clips.map((clip) => ({
+					id: clip._id as string,
+					clipType: clip.clip.type,
+				content: clip.clip.type === "text" ? clip.clip.content : 'Empty clip',
+				type: "user" as "user" | "system" | "assistant",
+				timestamp: new Date(clip._creationTime),
+				fileName: clip.clip.type !== "text" ? clip.clip.file_name : "Unnamed file",
+				}));
+			}
+		} catch (error) {
+			console.error("Failed to load stash:", error);
+		} finally {
+			loading = false;
+		}
+	});
 </script>
 
 <div class="flex flex-col h-full">

@@ -33,6 +33,8 @@ export default defineSchema({
           v.literal("audio"),
         ),
         file_size_bytes: v.number(),
+        file_hash: v.string(),
+        file_name: v.string(),
         file_url: v.string(),
         file_key: v.string(),
       }),
