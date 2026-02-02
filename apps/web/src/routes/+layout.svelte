@@ -8,6 +8,7 @@ PUBLIC_NODE_ENV
   import { setupConvex, useConvexClient,  } from 'convex-svelte';
   import { api } from '../convex/_generated/api';
   import type { Id } from '../convex/_generated/dataModel';
+  import { Toaster } from 'svelte-sonner';
 	
 	setupConvex(PUBLIC_CONVEX_URL, {
 		logger: PUBLIC_NODE_ENV === 'development',
@@ -26,5 +27,6 @@ PUBLIC_NODE_ENV
 let { children } = $props();
 </script>
 
+<Toaster position="bottom-right" />
 <svelte:head><link rel="icon" href={favicon} /></svelte:head>
 {@render children()}
