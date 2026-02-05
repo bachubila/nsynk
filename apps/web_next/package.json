@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@nsynk/api": "workspace:*",
+    "@radix-ui/react-popover": "^1.1.15",
     "@t3-oss/env-nextjs": "^0.12.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

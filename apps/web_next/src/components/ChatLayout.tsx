@@ -8,6 +8,14 @@ import {
   SidebarTrigger,
   SidebarInset,
 } from "@/components/ui/sidebar";
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { Menu } from "lucide-react";
 import { useDevice } from "@/components/device_context";
 import { useMutation, useQuery } from "convex/react";
@@ -28,6 +36,7 @@ export function ChatLayout({ children, className = "" }: ChatLayoutProps) {
   const { device, loading } = useDevice();
   const router = useRouter();
   const [creating_stash, set_creating_stash] = useState(false);
+  const [popover_open, set_popover_open] = useState(false);
 
   const stashes = useQuery(
     api.devices.get_all_stashes_with_slug,
@@ -102,14 +111,46 @@ export function ChatLayout({ children, className = "" }: ChatLayoutProps) {
       </div>
 
       <div className="border-t p-4">
-        <Button
-          className="hover:bg-primary/90 w-full cursor-pointer bg-black"
-          size="sm"
-          disabled={creating_stash}
-          onClick={() => create_new_stash(false)}
-        >
-          Create New Stash
-        </Button>
+        <Popover open={popover_open} onOpenChange={set_popover_open}>
+          <PopoverTrigger asChild>
+            <Button
+              className="hover:bg-primary/90 w-full cursor-pointer bg-black"
+              size="sm"
+              disabled={creating_stash}
+            >
+              Create New Stash
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent>
+            <PopoverHeader>
+              <PopoverTitle>Choose Stash Type</PopoverTitle>
+              <PopoverDescription>
+                Select whether you want a one-time or persistent stash.
+              </PopoverDescription>
+            </PopoverHeader>
+            <div className="mt-4 flex gap-2">
+              <Button
+                variant="outline"
+                className="flex-1"
+                onClick={() => {
+                  set_popover_open(false);
+                  create_new_stash(true);
+                }}
+              >
+                One-time
+              </Button>
+              <Button
+                className="flex-1 bg-black hover:bg-primary/90"
+                onClick={() => {
+                  set_popover_open(false);
+                  create_new_stash(false);
+                }}
+              >
+                Persistent
+              </Button>
+            </div>
+          </PopoverContent>
+        </Popover>
       </div>
     </div>
   );
