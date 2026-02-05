@@ -6,8 +6,19 @@ export function generateSlug() {
   return `${a}-${b}`;
 }
 
+
 function cryptoRandom(max: number) {
+  if (max <= 0) {
+    throw new Error("cryptoRandom max must be > 0");
+  }
+
   const buf = new Uint32Array(1);
   crypto.getRandomValues(buf);
-  return buf[0] % max;
+
+  const value = buf[0];
+  if (value === undefined) {
+    throw new Error("Failed to generate random value");
+  }
+
+  return value % max;
 }
