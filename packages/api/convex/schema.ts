@@ -20,7 +20,7 @@ export default defineSchema({
 
   clip_items: defineTable({
     stash_id: v.id("stashes"),
-    system_clip: v.optional(v.boolean()),
+    system_clip: (v.boolean()),
     clip: v.union(
       v.object({
         type: v.literal("text"),

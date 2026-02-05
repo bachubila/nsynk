@@ -64,6 +64,7 @@ export const create_clip = mutation({
     const clip_id = await ctx.db.insert("clip_items", {
       stash_id,
       clip,
+      system_clip: false
     });
 
     return { stash, clip_id };

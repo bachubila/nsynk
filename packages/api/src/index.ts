@@ -4,10 +4,8 @@ export type {
   Doc,
   Id
 } from "../convex/_generated/dataModel"
-
 export {
-  ClipItem,
-  Message,
-  StashWithClips,
-  StashWithSlug
-} from "../lib/types/stash"
+  type NSynkDevice,
+  getOrCreateDeviceId
+} from "../lib/hooks/device"
+export * as types from "../lib/types/stash"

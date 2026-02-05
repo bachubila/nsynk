@@ -1,7 +1,6 @@
-import { mutation } from "./_generated/server";
+import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
 import { api } from "./_generated/api";
-import type { DataModel, Id } from "./_generated/dataModel";
 import { generateSlug } from "../lib/hooks/slug";
 
 export const register_device = mutation({
@@ -11,11 +10,12 @@ export const register_device = mutation({
       .query("devices")
       .withIndex("by_device", (q) => q.eq("device_id", device_id))
       .first();
-    if (exists) return exists._id;
+    if (exists) return exists.device_id;
 
-    return await ctx.db.insert("devices", {
+    await ctx.db.insert("devices", {
       device_id,
     });
+    return device_id;
   },
 });
 
@@ -47,13 +47,11 @@ export const create_stash = mutation({
   },
 });
 
-export const get_all_stashes_with_slug = mutation({
+export const get_all_stashes_with_slug = query({
   args: {
     device_id: v.string(),
   },
   handler: async (ctx, { device_id }) => {
-    console.log("Device ID:", device_id);
-
     const stashes = await ctx.db
       .query("stashes")
       .withIndex("by_owner", (q) => q.eq("owner_device_id", device_id))
@@ -65,7 +63,7 @@ export const get_all_stashes_with_slug = mutation({
               .query("slugs")
               .withIndex("by_stash", (q) => q.eq("stash_id", stash._id))
               .first();
-            return { ...stash, slug: slug?.slug };
+            return { ...stash, slug: slug?.slug || "No Slug" };
           }),
         ),
       );

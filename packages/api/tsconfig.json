@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "strict": true,
+    "moduleResolution": "Bundler",
+    "module": "ESNext",
+    "rootDir": ".",
+    "baseUrl": ".",
+    "outDir": "./dist",
+    "target": "ESNext",
+    "skipLibCheck": true
+  },
+  "include": ["./src/*.ts"],
+  "exclude": ["/node_modules"]
+}

@@ -4,6 +4,7 @@
   "description": "API package for nsynk",
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "init": "tsc --init",
     "dev": "convex dev"
   },
   "dependencies": {
@@ -17,6 +18,13 @@
   },
   "devDependencies": {
     "@types/friendly-words": "^1.2.2",
-    "tsx": "^4.21.0"
+    "tsx": "^4.21.0",
+    "@types/bun": "latest"
+  },
+  "module": "src/index.ts",
+  "type": "module",
+  "private": true,
+  "peerDependencies": {
+    "typescript": "^5"
   }
 }
