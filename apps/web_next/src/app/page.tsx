@@ -66,12 +66,13 @@ export default function HomePage() {
             >
               Docs
             </a>
-            <a
-              href="https://github.com/nsynk/nsynk"
+            <Link
+              href="https://github.com/bachubila/nsynk"
+              target="_blank"
               className="text-muted-foreground hover:text-foreground text-sm transition-colors"
             >
               GitHub
-            </a>
+            </Link>
 
             <Button size="sm" asChild>
               <Link href="/stash">Get Started</Link>
@@ -328,7 +329,7 @@ export default function HomePage() {
             </Button>
             <Button variant="outline" size="lg" asChild>
               <a
-                href="https://github.com/nsynk/nsynk"
+                href="https://github.com/bachubila/nsynk"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -427,12 +428,13 @@ export default function HomePage() {
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="https://github.com/nsynk/nsynk"
+                  <Link
+                    href="https://github.com/bachubila/nsynk"
                     className="text-muted-foreground hover:text-foreground text-sm transition-colors"
+                    target="_blank"
                   >
                     GitHub
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>

@@ -112,7 +112,7 @@ export default function StashPage() {
 
   return (
     <div className="flex h-full w-full flex-col">
-      <div className="flex-1 overflow-auto">
+      <div className="no-scrollbar flex-1 overflow-auto">
         <ChatMessages
           slug={slug}
           messages={stash.clips.map((clip) => ({

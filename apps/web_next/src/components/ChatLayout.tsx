@@ -89,9 +89,9 @@ export function ChatLayout({ children, className = "" }: ChatLayoutProps) {
               <Link
                 key={stash._id}
                 href={`/stash/${stash.slug}`}
-                className={`block ${pathname === stash.slug ? "bg-accent" : ""}`}
+                className={`block ${pathname === stash.slug ? "bg-accent" : ""} oveflow-hidden rounded`}
               >
-                <div className="hover:bg-accent rounded-lg border p-3 transition-colors">
+                <div className="hover:bg-accent rounded border p-3 transition-colors">
                   <div className="flex items-center justify-between">
                     <div className="text-sm font-medium">{stash.slug}</div>
                     {stash.one_time && (

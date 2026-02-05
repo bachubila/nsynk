@@ -33,8 +33,8 @@ export function ChatInput({
   }
 
   return (
-    <div className="border-border mx-auto w-full max-w-2xl rounded-t-2xl border bg-transparent p-4 pb-0">
-      <div className="bg-accent flex flex-col items-start gap-2 rounded-lg p-3">
+    <div className="border-border mx-auto w-full max-w-2xl rounded-t border border-b-0 bg-transparent p-2 pb-0">
+      <div className="bg-accent/30 flex flex-col items-start gap-2 rounded-t p-3">
         {/* Message input */}
         <Textarea
           value={message}
@@ -42,7 +42,7 @@ export function ChatInput({
           placeholder={placeholder}
           disabled={disabled}
           onKeyDown={handleKeydown}
-          className="max-h-[200px] min-h-[60px] resize-none border-none bg-transparent p-0 focus-visible:ring-0"
+          className="max-h-[200px] min-h-[60px] resize-none border-none bg-transparent p-3 focus-visible:ring-0"
         />
 
         <div className="flex w-full items-center justify-between">

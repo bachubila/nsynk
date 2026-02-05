@@ -24,7 +24,7 @@ export function ChatMessages({
   emptyMessage = "No messages yet. Start by adding your first clip!",
   slug,
 }: ChatMessagesProps) {
-  const [copying, setCopying] = useState(false);
+  const [copyingId, setCopyingId] = useState<string | null>(null);
   const system_message =
     messages.find((m) => m.type === "system")?.content ||
     `Welcome to your stash. It will always be available at ${slug}`;
@@ -67,21 +67,25 @@ export function ChatMessages({
                   size="icon"
                   variant="ghost"
                   onClick={() => {
-                    setCopying(true);
+                    setCopyingId(message.id);
+
                     navigator.clipboard
                       .writeText(message.content)
                       .then(() => {
-                        setCopying(false);
                         toast.success("Copied to clipboard!");
                       })
-                      .catch((error) => {
-                        setCopying(false);
+                      .catch(() => {
                         toast.error("Failed to copy to clipboard!");
+                      })
+                      .finally(() => {
+                        setTimeout(() => {
+                          setCopyingId(null);
+                        }, 1000);
                       });
                   }}
                   className="h-8 w-8 shrink-0 cursor-pointer"
                 >
-                  {copying ? (
+                  {copyingId === message.id ? (
                     <CopyCheck className="h-4 w-4" />
                   ) : (
                     <Copy className="h-4 w-4" />
