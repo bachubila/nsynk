@@ -1,0 +1,22 @@
+{
+  "name": "@nsynk/api",
+  "version": "1.0.0",
+  "description": "API package for nsynk",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "convex dev"
+  },
+  "dependencies": {
+    "convex": "^1.31.7",
+    "friendly-words": "^1.3.1"
+  },
+  "exports": {
+    ".": {
+      "default": "./src/index.ts"
+    }
+  },
+  "devDependencies": {
+    "@types/friendly-words": "^1.2.2",
+    "tsx": "^4.21.0"
+  }
+}
