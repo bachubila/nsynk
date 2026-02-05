@@ -7,7 +7,7 @@ import { type Metadata } from "next";
 import { Geist } from "next/font/google";
 
 export const metadata: Metadata = {
-  title: "NSYNK - Networked SYNC Kernel",
+  title: "NSYNK - Networked SYNC Kit",
   description: "Real-time, device-to-device synchronization for text and files",
   icons: [{ rel: "icon", url: "/favicon.ico" }],
 };

@@ -6,6 +6,10 @@ import { MessageItem } from "./MessageItem";
 import { types } from "@nsynk/api";
 import { Badge } from "./ui/badge";
 import { Card } from "./ui/card";
+import { Button } from "./ui/button";
+import { Copy, CopyCheck } from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
 
 interface ChatMessagesProps {
   messages: types.Message[];
@@ -20,6 +24,7 @@ export function ChatMessages({
   emptyMessage = "No messages yet. Start by adding your first clip!",
   slug,
 }: ChatMessagesProps) {
+  const [copying, setCopying] = useState(false);
   const system_message =
     messages.find((m) => m.type === "system")?.content ||
     `Welcome to your stash. It will always be available at ${slug}`;
@@ -55,10 +60,38 @@ export function ChatMessages({
             </div>
           </div>
 
-          {/* User messages (right) */}
-          <div className="ml-auto max-w-xl">
+          <div className="ml-auto max-w-xl space-y-2">
             {user_messages.map((message) => (
-              <MessageItem key={message.id} message={message} />
+              <div key={message.id} className="flex items-start gap-2">
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  onClick={() => {
+                    setCopying(true);
+                    navigator.clipboard
+                      .writeText(message.content)
+                      .then(() => {
+                        setCopying(false);
+                        toast.success("Copied to clipboard!");
+                      })
+                      .catch((error) => {
+                        setCopying(false);
+                        toast.error("Failed to copy to clipboard!");
+                      });
+                  }}
+                  className="h-8 w-8 shrink-0 cursor-pointer"
+                >
+                  {copying ? (
+                    <CopyCheck className="h-4 w-4" />
+                  ) : (
+                    <Copy className="h-4 w-4" />
+                  )}
+                </Button>
+
+                <div className="flex-1">
+                  <MessageItem message={message} />
+                </div>
+              </div>
             ))}
           </div>
         </div>

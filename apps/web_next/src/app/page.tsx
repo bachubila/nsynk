@@ -84,7 +84,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden px-4 py-6">
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-col items-center text-center">
-            <Badge variant="outline">Networked SYNC Kernel</Badge>
+            <Badge variant="outline">Networked SYNC Kit</Badge>
             <h1 className="text-foreground max-w-3xl text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
               Sync anything.
               <span className="text-muted-foreground">Anywhere.</span>
@@ -356,8 +356,8 @@ export default function HomePage() {
                 </span>
               </div>
               <p className="text-muted-foreground text-sm">
-                Networked SYNC Kernel. Real-time, device-to-device
-                synchronization for developers.
+                Networked SYNC Kit. Real-time, device-to-device synchronization
+                for developers.
               </p>
             </div>
 

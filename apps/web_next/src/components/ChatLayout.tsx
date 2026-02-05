@@ -114,7 +114,7 @@ export function ChatLayout({ children, className = "" }: ChatLayoutProps) {
         <Popover open={popover_open} onOpenChange={set_popover_open}>
           <PopoverTrigger asChild>
             <Button
-              className="hover:bg-primary/90 w-full cursor-pointer bg-black"
+              className="hover:bg-accent-foreground w-full cursor-pointer"
               size="sm"
               disabled={creating_stash}
             >
@@ -131,7 +131,7 @@ export function ChatLayout({ children, className = "" }: ChatLayoutProps) {
             <div className="mt-4 flex gap-2">
               <Button
                 variant="outline"
-                className="flex-1"
+                className="flex-1 cursor-pointer"
                 onClick={() => {
                   set_popover_open(false);
                   create_new_stash(true);
@@ -140,7 +140,7 @@ export function ChatLayout({ children, className = "" }: ChatLayoutProps) {
                 One-time
               </Button>
               <Button
-                className="hover:bg-primary/90 flex-1 bg-black"
+                className="hover:bg-primary/90 flex-1 cursor-pointer bg-black"
                 onClick={() => {
                   set_popover_open(false);
                   create_new_stash(false);
