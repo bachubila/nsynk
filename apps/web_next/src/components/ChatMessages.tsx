@@ -6,7 +6,7 @@ import { MessageItem } from "./MessageItem";
 import { types } from "@nsynk/api";
 
 interface ChatMessagesProps {
-  messages?: types.Message[];
+  messages: types.Message[];
   loading?: boolean;
   emptyMessage?: string;
 }

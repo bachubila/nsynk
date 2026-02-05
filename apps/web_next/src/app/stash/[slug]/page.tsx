@@ -2,47 +2,50 @@
 
 import { useDevice } from "@/components/device_context";
 import { useMutation, useQuery } from "convex/react";
-import { api } from "@nsynk/api";
-import { useParams } from "next/navigation";
+import { api, types, type Id } from "@nsynk/api";
+import { useParams, useRouter } from "next/navigation";
 import { ChatMessages } from "@/components/ChatMessages";
 import { ChatInput } from "@/components/ChatInput";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
+import { ConvexError } from "convex/values";
 
 export default function StashPage() {
   const { device, loading: deviceLoading } = useDevice();
   const params = useParams();
   const slug = params.slug as string;
-  const [isLoading, setIsLoading] = useState(false);
-  const [stashData, setStashData] = useState<any>(null);
-  const [loadingStash, setLoadingStash] = useState(true);
-
-  const getStash = useMutation(api.clips.get_by_slug);
-  const createClip = useMutation(api.clips.create_clip);
+  const get_stash = useMutation(api.clips.get_by_slug);
+  const create_clip = useMutation(api.clips.create_clip);
+  const [stash, setStash] = useState<types.StashWithClips | null>(null);
+  const [loading_stash, setLoadingStash] = useState(true);
+  const [loading, setIsLoading] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
-    if (device && slug) {
-      loadStash();
-    }
-  }, [device, slug]);
-
-  const loadStash = async () => {
-    if (!device || !slug) return;
-
-    setLoadingStash(true);
-    try {
-      const result = await getStash({
+    const fetchStash = async () => {
+      if (!device) return;
+      await get_stash({
         slug,
         caller_device_id: device.deviceId,
-      });
-      setStashData(result);
-    } catch (error) {
-      toast.error("Failed to load stash");
-      setStashData(null);
-    } finally {
-      setLoadingStash(false);
-    }
-  };
+      })
+        .then((data) => {
+          setStash(data);
+          setLoadingStash(false);
+        })
+        .catch((e) => {
+          if (e instanceof ConvexError) {
+            toast.error(String(e.data));
+          } else if (e instanceof Error) {
+            toast.error("Failed to load stash");
+          } else {
+            toast.error("Unknown error occurred");
+          }
+          setLoadingStash(false);
+          router.push("/stash");
+        });
+    };
+    fetchStash();
+  }, [get_stash, slug, device, router]);
 
   if (deviceLoading) {
     return (
@@ -60,7 +63,7 @@ export default function StashPage() {
     );
   }
 
-  if (loadingStash) {
+  if (loading_stash) {
     return (
       <div className="flex h-full items-center justify-center">
         <div className="text-muted-foreground">Loading stash...</div>
@@ -68,7 +71,7 @@ export default function StashPage() {
     );
   }
 
-  if (stashData === null) {
+  if (stash === null) {
     return (
       <div className="flex h-full items-center justify-center">
         <div className="text-destructive">Stash not found</div>
@@ -76,34 +79,33 @@ export default function StashPage() {
     );
   }
 
-  const messages =
-    stashData?.clips?.map((clip: any) => ({
-      id: clip._id as string,
-      type: clip.system_clip ? "system" : "user",
-      content:
-        clip.clip.type === "text"
-          ? clip.clip.content
-          : `${clip.clip.file_name}`,
-      timestamp: new Date(clip._creationTime),
-      clipType: clip.clip.type,
-    })) || [];
+  const messages = stash.clips.map((clip) => ({
+    id: clip._id as string,
+    type: clip.system_clip ? "system" : ("user" as "user" | "system"),
+    content:
+      clip.clip.type === "text" ? clip.clip.content : `${clip.clip.file_name}`,
+    timestamp: new Date(clip._creationTime),
+    clipType: clip.clip.type,
+  }));
 
   const handleSend = async (message: string) => {
-    if (!device || !stashData) return;
-
     setIsLoading(true);
     try {
-      await createClip({
-        stash_id: stashData._id,
+      await create_clip({
+        stash_id: stash._id as Id<"stashes">,
         clip: {
           type: "text",
           content: message,
         },
       });
-      // Reload stash to show new message
-      await loadStash();
     } catch (error) {
-      toast.error("Failed to send message. Please try again.");
+      if (error instanceof ConvexError) {
+        toast.error(String(error.data));
+      } else if (error instanceof Error) {
+        toast.error(String(error.message));
+      } else {
+        toast.error("Failed to send message. Please try again.");
+      }
     } finally {
       setIsLoading(false);
     }
@@ -114,13 +116,13 @@ export default function StashPage() {
       <div className="flex-1 overflow-hidden">
         <ChatMessages
           messages={messages}
-          loading={loadingStash}
+          loading={loading}
           emptyMessage="This stash is empty. Add your first clip to get started!"
         />
       </div>
       <ChatInput
         placeholder="Type your message..."
-        disabled={isLoading}
+        disabled={loading}
         onSend={handleSend}
       />
     </div>

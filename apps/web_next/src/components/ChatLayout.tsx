@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Sidebar } from "@/components/ui/sidebar";
@@ -11,12 +10,14 @@ import {
 } from "@/components/ui/sidebar";
 import { Menu } from "lucide-react";
 import { useDevice } from "@/components/device_context";
-import { useQuery } from "convex/react";
+import { useMutation, useQuery } from "convex/react";
 import { api } from "@nsynk/api";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { MessageCircle } from "lucide-react";
-import { ChatInput } from "./ChatInput";
+import { toast } from "sonner";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 interface ChatLayoutProps {
   children: React.ReactNode;
@@ -25,11 +26,35 @@ interface ChatLayoutProps {
 
 export function ChatLayout({ children, className = "" }: ChatLayoutProps) {
   const { device, loading } = useDevice();
+  const router = useRouter();
+  const [creating_stash, set_creating_stash] = useState(false);
 
   const stashes = useQuery(
     api.devices.get_all_stashes_with_slug,
     device ? { device_id: device.deviceId } : "skip",
   );
+
+  const create_stash = useMutation(api.stash.create_new);
+
+  function create_new_stash(one_time: boolean) {
+    if (!device) {
+      toast.error("Device not found! Reload the page");
+      return;
+    }
+    set_creating_stash(true);
+    create_stash({ one_time, caller_device_id: device.deviceId })
+      .then((slug) => {
+        toast.success("Stash created successfully!");
+        router.push(`/stash/${slug.new_slug}`);
+      })
+      .catch((error) => {
+        toast.error("Failed to create stash!");
+        return;
+      })
+      .finally(() => {
+        set_creating_stash(false);
+      });
+  }
 
   const SidebarContent = () => (
     <div className="flex h-full flex-col">
@@ -77,7 +102,12 @@ export function ChatLayout({ children, className = "" }: ChatLayoutProps) {
       </div>
 
       <div className="border-t p-4">
-        <Button className="w-full" size="sm">
+        <Button
+          className="hover:bg-primary/90 w-full cursor-pointer bg-black"
+          size="sm"
+          disabled={creating_stash}
+          onClick={() => create_new_stash(false)}
+        >
           Create New Stash
         </Button>
       </div>

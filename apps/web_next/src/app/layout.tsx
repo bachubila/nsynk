@@ -1,5 +1,6 @@
 import { ConvexClientProvider } from "@/components/convex-provider";
 import { DeviceProvider } from "@/components/device_context";
+import { Toaster } from "@/components/ui/sonner";
 import "@/styles/globals.css";
 
 import { type Metadata } from "next";
@@ -24,6 +25,7 @@ export default function RootLayout({
       <body>
         <ConvexClientProvider>
           <DeviceProvider>
+            <Toaster position="top-center" />
             {children}
           </DeviceProvider>
         </ConvexClientProvider>

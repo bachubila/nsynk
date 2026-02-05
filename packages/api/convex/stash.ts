@@ -109,6 +109,6 @@ export const create_new = mutation({
           "Welcome to your new stash, it is available at /stash/" + new_slug,
       },
     });
-    return { stash_id };
+    return { new_slug };
   },
 });
