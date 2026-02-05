@@ -24,7 +24,7 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { MessageCircle } from "lucide-react";
 import { toast } from "sonner";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 
 interface ChatLayoutProps {
@@ -37,7 +37,7 @@ export function ChatLayout({ children, className = "" }: ChatLayoutProps) {
   const router = useRouter();
   const [creating_stash, set_creating_stash] = useState(false);
   const [popover_open, set_popover_open] = useState(false);
-
+  const pathname = usePathname().split("/stash/")[1];
   const stashes = useQuery(
     api.devices.get_all_stashes_with_slug,
     device ? { device_id: device.deviceId } : "skip",
@@ -67,17 +67,17 @@ export function ChatLayout({ children, className = "" }: ChatLayoutProps) {
 
   const SidebarContent = () => (
     <div className="flex h-full flex-col">
-      <div className="border-b p-4">
+      <div className="flex h-[60px] flex-col items-start justify-center border-b px-4">
         <h2 className="text-lg font-semibold">Your Stashes</h2>
         <p className="text-muted-foreground text-sm">
-          {stashes?.length || 0} stashes
+          {stashes === undefined ? "Loading..." : stashes.length} stashes
         </p>
       </div>
 
       <div className="flex-1 overflow-auto p-4">
-        {loading || !device ? (
+        {loading || !device || stashes === undefined ? (
           <div className="text-muted-foreground">Loading...</div>
-        ) : !stashes || stashes.length === 0 ? (
+        ) : stashes.length === 0 ? (
           <div className="text-muted-foreground text-center">
             <MessageCircle className="mx-auto mb-2 h-8 w-8" />
             <p className="text-sm">No stashes yet</p>
@@ -89,7 +89,7 @@ export function ChatLayout({ children, className = "" }: ChatLayoutProps) {
               <Link
                 key={stash._id}
                 href={`/stash/${stash.slug}`}
-                className="block"
+                className={`block ${pathname === stash.slug ? "bg-accent" : ""}`}
               >
                 <div className="hover:bg-accent rounded-lg border p-3 transition-colors">
                   <div className="flex items-center justify-between">
@@ -140,7 +140,7 @@ export function ChatLayout({ children, className = "" }: ChatLayoutProps) {
                 One-time
               </Button>
               <Button
-                className="flex-1 bg-black hover:bg-primary/90"
+                className="hover:bg-primary/90 flex-1 bg-black"
                 onClick={() => {
                   set_popover_open(false);
                   create_new_stash(false);
@@ -157,7 +157,7 @@ export function ChatLayout({ children, className = "" }: ChatLayoutProps) {
 
   return (
     <SidebarProvider>
-      <div className="bg-background flex h-screen">
+      <div className="bg-background flex h-screen w-full overflow-hidden">
         {/* Desktop Sidebar */}
         <div className="hidden md:flex">
           <Sidebar>
@@ -178,9 +178,9 @@ export function ChatLayout({ children, className = "" }: ChatLayoutProps) {
         </Sheet>
 
         <SidebarInset className={`flex flex-1 flex-col ${className}`}>
-          <header className="bg-background flex items-center gap-2 border-b p-4">
+          <header className="bg-background flex h-[60px] items-center gap-2 border-b p-4">
             <SidebarTrigger />
-            <h1 className="text-xl font-semibold">NSYNK Stash</h1>
+            <h1 className="text-xl font-semibold">NSYNK Stash {pathname}</h1>
           </header>
 
           <main className="flex-1 overflow-hidden">{children}</main>

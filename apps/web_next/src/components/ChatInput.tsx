@@ -33,8 +33,8 @@ export function ChatInput({
   }
 
   return (
-    <div className="border-t bg-accent p-4">
-      <div className="flex flex-col gap-2 items-start bg-background/30 rounded-lg p-3">
+    <div className="border-border mx-auto w-full max-w-2xl rounded-t-2xl border bg-transparent p-4 pb-0">
+      <div className="bg-accent flex flex-col items-start gap-2 rounded-lg p-3">
         {/* Message input */}
         <Textarea
           value={message}
@@ -42,10 +42,10 @@ export function ChatInput({
           placeholder={placeholder}
           disabled={disabled}
           onKeyDown={handleKeydown}
-          className="min-h-[60px] max-h-[200px] resize-none border-none bg-transparent focus-visible:ring-0 p-0"
+          className="max-h-[200px] min-h-[60px] resize-none border-none bg-transparent p-0 focus-visible:ring-0"
         />
-        
-        <div className="w-full flex items-center justify-between">
+
+        <div className="flex w-full items-center justify-between">
           {/* Leading actions (left group) */}
           <div className="flex items-center gap-1">
             <Button
@@ -57,12 +57,7 @@ export function ChatInput({
               <Mic className="h-4 w-4" />
             </Button>
 
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              disabled
-              title="Upload file"
-            >
+            <Button variant="ghost" size="icon-sm" disabled title="Upload file">
               <Paperclip className="h-4 w-4" />
             </Button>
 
@@ -75,7 +70,7 @@ export function ChatInput({
               <Image className="h-4 w-4" />
             </Button>
           </div>
-          
+
           {/* Send button (right aligned) */}
           <Button
             size="icon-sm"

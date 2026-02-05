@@ -10,30 +10,16 @@ interface MessageItemProps {
 }
 
 export function MessageItem({ message }: MessageItemProps) {
-  const isUser = message.type === "user";
-
   return (
-    <div className={`flex gap-3 ${isUser ? "flex-row" : "flex-row-reverse"}`}>
-      <Avatar className="h-10 w-10">
-        <AvatarFallback>{isUser ? "U" : "S"}</AvatarFallback>
-      </Avatar>
-      <div className="flex-1 space-y-2">
-        <div
-          className={`flex items-center gap-2 ${isUser ? "" : "flex-row-reverse"}`}
-        >
-          <span className="text-sm font-medium">
-            {isUser ? "You" : "System"}
-          </span>
-          <Badge variant="secondary" className="text-xs">
-            {message.clipType}
-          </Badge>
-        </div>
-        <Card className="p-3">
-          <p className="text-sm">{message.content}</p>
+    <div className="ml-auto flex max-w-xl flex-row gap-3">
+      <div className="flex-1 space-y-1">
+        {/* Message bubble */}
+        <Card className="rounded-sm px-4 py-3 shadow-sm">
+          <p className="text-sm leading-relaxed">{message.content}</p>
         </Card>
-        <div
-          className={`text-muted-foreground text-xs ${isUser ? "" : "text-right"}`}
-        >
+
+        {/* Timestamp */}
+        <div className="text-muted-foreground text-right text-xs">
           {message.timestamp.toLocaleString()}
         </div>
       </div>

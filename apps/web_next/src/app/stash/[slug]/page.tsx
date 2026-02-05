@@ -79,43 +79,52 @@ export default function StashPage() {
     );
   }
 
-  const messages = stash.clips.map((clip) => ({
-    id: clip._id as string,
-    type: clip.system_clip ? "system" : ("user" as "user" | "system"),
-    content:
-      clip.clip.type === "text" ? clip.clip.content : `${clip.clip.file_name}`,
-    timestamp: new Date(clip._creationTime),
-    clipType: clip.clip.type,
-  }));
-
   const handleSend = async (message: string) => {
     setIsLoading(true);
-    try {
-      await create_clip({
-        stash_id: stash._id as Id<"stashes">,
-        clip: {
-          type: "text",
-          content: message,
-        },
+
+    await create_clip({
+      stash_id: stash._id as Id<"stashes">,
+      clip: {
+        type: "text",
+        content: message,
+      },
+    })
+      .then(async (res) => {
+        toast.success("Message sent!");
+        const stash = await get_stash({
+          slug,
+          caller_device_id: device.deviceId,
+        });
+        setStash(stash);
+      })
+      .catch((error) => {
+        if (error instanceof ConvexError) {
+          toast.error(String(error.data));
+        } else if (error instanceof Error) {
+          toast.error(String(error.message));
+        } else {
+          toast.error("Failed to send message. Please try again.");
+        }
       });
-    } catch (error) {
-      if (error instanceof ConvexError) {
-        toast.error(String(error.data));
-      } else if (error instanceof Error) {
-        toast.error(String(error.message));
-      } else {
-        toast.error("Failed to send message. Please try again.");
-      }
-    } finally {
-      setIsLoading(false);
-    }
+
+    setIsLoading(false);
   };
 
   return (
     <div className="flex h-full w-full flex-col">
-      <div className="flex-1 overflow-hidden">
+      <div className="flex-1 overflow-auto">
         <ChatMessages
-          messages={messages}
+          slug={slug}
+          messages={stash.clips.map((clip) => ({
+            id: clip._id as string,
+            type: clip.system_clip ? "system" : ("user" as "user" | "system"),
+            content:
+              clip.clip.type === "text"
+                ? clip.clip.content
+                : `${clip.clip.file_name}`,
+            timestamp: new Date(clip._creationTime),
+            clipType: clip.clip.type,
+          }))}
           loading={loading}
           emptyMessage="This stash is empty. Add your first clip to get started!"
         />
