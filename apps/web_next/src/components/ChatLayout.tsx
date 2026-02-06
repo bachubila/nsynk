@@ -180,15 +180,23 @@ export function ChatLayout({ children, className = "" }: ChatLayoutProps) {
           <header className="bg-muted flex h-[60px] items-center gap-2 border-b p-4">
             <SidebarTrigger className="cursor-pointer" />
             <div className="text-muted-foreground text-center text-sm">
-              <p>
-                Welcome to your stash, it will always be available at{" "}
-                <Link
-                  href={`https://nsynk.vercel.app/${pathname}`}
-                  className="decoration-primary underline decoration-2"
-                >
-                  https://nsynk.vercel.app/{pathname}
-                </Link>
-              </p>
+              {pathname === "one_time" ? (
+                <div>
+                  This stash has been permanently deleted and is displayed from
+                  a temporary local copy. Refreshing the page will remove
+                  access.
+                </div>
+              ) : (
+                <p>
+                  Welcome to your stash, it will always be available at{" "}
+                  <Link
+                    href={`https://nsynk.vercel.app/${pathname}`}
+                    className="decoration-primary underline decoration-2"
+                  >
+                    https://nsynk.vercel.app/{pathname}
+                  </Link>
+                </p>
+              )}
             </div>
           </header>
 

@@ -112,11 +112,6 @@ export default function OneTimeStashPage() {
   return (
     <div className="h-screen">
       <div className="mx-auto flex h-full w-full max-w-3xl flex-col">
-        <div className="bg-muted text-muted-foreground border-b px-4 py-2 text-center text-sm">
-          This stash has been permanently deleted and is displayed from a
-          temporary local copy. Refreshing the page will remove access.
-        </div>
-
         <div className="flex-1 overflow-auto">
           <ChatMessages
             showSystemMessage={false}
