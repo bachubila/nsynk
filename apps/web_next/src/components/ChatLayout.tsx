@@ -154,7 +154,6 @@ export function ChatLayout({ children, className = "" }: ChatLayoutProps) {
       </div>
     </div>
   );
-
   return (
     <SidebarProvider>
       <div className="bg-background flex h-screen w-full overflow-hidden">
@@ -178,9 +177,19 @@ export function ChatLayout({ children, className = "" }: ChatLayoutProps) {
         </Sheet>*/}
 
         <SidebarInset className={`flex flex-1 flex-col ${className}`}>
-          <header className="bg-background flex h-[60px] items-center gap-2 border-b p-4">
-            <SidebarTrigger />
-            <h1 className="text-xl font-semibold">NSYNK Stash {pathname}</h1>
+          <header className="bg-muted flex h-[60px] items-center gap-2 border-b p-4">
+            <SidebarTrigger className="cursor-pointer" />
+            <div className="text-muted-foreground text-center text-sm">
+              <p>
+                Welcome to your stash, it will always be available at{" "}
+                <Link
+                  href={`https://nsynk.vercel.app/${pathname}`}
+                  className="decoration-primary underline decoration-2"
+                >
+                  https://nsynk.vercel.app/{pathname}
+                </Link>
+              </p>
+            </div>
           </header>
 
           <main className="flex-1 overflow-hidden">{children}</main>

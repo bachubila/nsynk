@@ -4,9 +4,10 @@ import { useEffect, useState } from "react";
 import { ChatMessages } from "@/components/ChatMessages";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
-import type { Id } from "@nsynk/api";
+import { api, type Id } from "@nsynk/api";
 import { LoadingPage } from "@/components/loading_page";
 import { toast } from "sonner";
+import { useMutation } from "convex/react";
 
 type OneTimeStash = {
   slug: {
@@ -46,6 +47,7 @@ export default function OneTimeStashPage() {
   const [stash, setStash] = useState<OneTimeStash | null>(null);
   const [cache_read, setCacheRead] = useState(false);
   const [loading, setLoading] = useState(false);
+  const delete_stash = useMutation(api.clips.delete_stash);
 
   useEffect(() => {
     setLoading(true);
@@ -96,6 +98,16 @@ export default function OneTimeStashPage() {
   if (cache_read) {
     sessionStorage.removeItem("one_time_stash");
     setCacheRead(false);
+
+    const clip_ids = stash.clips.map((clip) => clip._id);
+
+    delete_stash({
+      clip_ids,
+      stash_id: stash._id,
+      slug_id: stash.slug._id,
+    })
+      .catch(() => {})
+      .finally(() => {});
   }
   return (
     <div className="h-screen">
@@ -107,7 +119,7 @@ export default function OneTimeStashPage() {
 
         <div className="flex-1 overflow-auto">
           <ChatMessages
-            slug="one-time"
+            showSystemMessage={false}
             loading={false}
             emptyMessage="This stash was empty."
             messages={stash.clips.map((clip) => ({

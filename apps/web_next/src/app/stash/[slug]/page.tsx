@@ -14,7 +14,6 @@ export default function StashPage() {
   const { device, loading: deviceLoading } = useDevice();
   const params = useParams();
   const slug = params.slug as string;
-  const delete_stash = useMutation(api.clips.delete_stash);
   const stash_result = useQuery(api.clips.get_by_slug, {
     slug,
     caller_device_id: device ? device.deviceId : "skip",
@@ -37,21 +36,11 @@ export default function StashPage() {
       // cache first
       sessionStorage.setItem("one_time_stash", JSON.stringify(stash));
 
-      const clip_ids = stash.clips.map((clip) => clip._id);
-
-      delete_stash({
-        clip_ids,
-        stash_id: stash._id,
-        slug_id: stash.slug._id,
-      })
-        .catch(() => {})
-        .finally(() => {
-          router.replace("/one_time");
-        });
+      router.replace("/stash/one_time");
     } else {
       return;
     }
-  }, [stash_result, delete_stash, router]);
+  }, [stash_result, router]);
 
   if (deviceLoading) {
     return (
@@ -120,7 +109,6 @@ export default function StashPage() {
     <div className="flex h-full w-full flex-col">
       <div className="flex-1 overflow-auto">
         <ChatMessages
-          slug={slug}
           messages={stash.clips
             .filter((clip) => !clip.system_clip)
             .map((clip) => ({
