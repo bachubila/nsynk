@@ -74,7 +74,7 @@ export function ChatLayout({ children, className = "" }: ChatLayoutProps) {
         </p>
       </div>
 
-      <div className="flex-1 overflow-auto p-4">
+      <div className="flex-1 overflow-auto p-2">
         {loading || !device || stashes === undefined ? (
           <div className="text-muted-foreground">Loading...</div>
         ) : stashes.length === 0 ? (
@@ -89,9 +89,9 @@ export function ChatLayout({ children, className = "" }: ChatLayoutProps) {
               <Link
                 key={stash._id}
                 href={`/stash/${stash.slug}`}
-                className={`block ${pathname === stash.slug ? "bg-accent" : ""} oveflow-hidden rounded`}
+                className={`block ${pathname === stash.slug ? "bg-accent" : ""} oveflow-hidden`}
               >
-                <div className="hover:bg-accent rounded border p-3 transition-colors">
+                <div className="hover:bg-accent border p-3 transition-colors">
                   <div className="flex items-center justify-between">
                     <div className="text-sm font-medium">{stash.slug}</div>
                     {stash.one_time && (

@@ -23,6 +23,7 @@ export default function StashPage() {
   const router = useRouter();
 
   const didHandleOneTime = useRef(false);
+  const didHandleError = useRef(false);
 
   useEffect(() => {
     if (didHandleOneTime.current) return;
@@ -39,6 +40,16 @@ export default function StashPage() {
       router.replace("/stash/one_time");
     } else {
       return;
+    }
+  }, [stash_result, router]);
+
+  useEffect(() => {
+    if (didHandleError.current) return;
+
+    if (stash_result && stash_result.error) {
+      didHandleError.current = true;
+      toast.error(`Stash not found: ${stash_result.error}`);
+      router.replace("/stash");
     }
   }, [stash_result, router]);
 
@@ -66,13 +77,13 @@ export default function StashPage() {
     );
   }
 
-  const { error, res: stash } = stash_result;
+  const { res: stash } = stash_result;
 
-  if (error || !stash) {
+  if (!stash) {
     return (
       <div className="flex h-full items-center justify-center">
-        <div className="text-destructive font-bold">
-          Stash not found: {error}
+        <div className="text-muted-foreground">
+          Error getting stash! Reload page!
         </div>
       </div>
     );
