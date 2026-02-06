@@ -190,10 +190,10 @@ export function ChatLayout({ children, className = "" }: ChatLayoutProps) {
                 <p>
                   Welcome to your stash, it will always be available at{" "}
                   <Link
-                    href={`https://nsynk.vercel.app/${pathname}`}
+                    href={`https://nsynk.vercel.app/stash/${pathname}`}
                     className="decoration-primary underline decoration-2"
                   >
-                    https://nsynk.vercel.app/{pathname}
+                    https://nsynk.vercel.app/stash/{pathname}
                   </Link>
                 </p>
               )}
