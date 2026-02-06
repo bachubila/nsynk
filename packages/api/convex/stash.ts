@@ -99,16 +99,6 @@ export const create_new = mutation({
       stash_id,
     });
 
-    // insert new system clip
-    await ctx.db.insert("clip_items", {
-      stash_id,
-      system_clip: true,
-      clip: {
-        type: "text",
-        content:
-          "Welcome to your new stash, it is available at /stash/" + new_slug,
-      },
-    });
     return { new_slug };
   },
 });

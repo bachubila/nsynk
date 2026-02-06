@@ -121,16 +121,18 @@ export default function StashPage() {
       <div className="flex-1 overflow-auto">
         <ChatMessages
           slug={slug}
-          messages={stash.clips.map((clip) => ({
-            id: clip._id as string,
-            type: clip.system_clip ? "system" : ("user" as "user" | "system"),
-            content:
-              clip.clip.type === "text"
-                ? clip.clip.content
-                : `${clip.clip.file_name}`,
-            timestamp: new Date(clip._creationTime),
-            clipType: clip.clip.type,
-          }))}
+          messages={stash.clips
+            .filter((clip) => !clip.system_clip)
+            .map((clip) => ({
+              id: clip._id as string,
+              type: "user" as const,
+              content:
+                clip.clip.type === "text"
+                  ? clip.clip.content
+                  : `${clip.clip.file_name}`,
+              timestamp: new Date(clip._creationTime),
+              clipType: clip.clip.type,
+            }))}
           loading={loading}
           emptyMessage="This stash is empty. Add your first clip to get started!"
         />
@@ -139,17 +141,17 @@ export default function StashPage() {
         <p className="text-muted-foreground my-2 text-center text-sm">
           You are viewing this stash as a visitor. You can't send messages.
         </p>
-      ) : stash.clips.length < 2 ? (
+      ) : stash.one_time && stash.clips.length === 1 ? (
+        <p className="text-muted-foreground my-2 text-center text-sm">
+          You are viewing a one time stash, you cannot edit it. but you can
+          share it via the url!
+        </p>
+      ) : (
         <ChatInput
           placeholder="Type your message..."
           disabled={loading}
           onSend={handleSend}
         />
-      ) : (
-        <p className="text-muted-foreground my-2 text-center text-sm">
-          You are viewing a one time stash, you cannot edit it. but you can
-          share it via the url!
-        </p>
       )}
     </div>
   );

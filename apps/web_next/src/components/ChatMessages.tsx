@@ -25,12 +25,9 @@ export function ChatMessages({
   slug,
 }: ChatMessagesProps) {
   const [copyingId, setCopyingId] = useState<string | null>(null);
-  const system_message =
-    messages.find((m) => m.type === "system")?.content ||
-    `Welcome to your stash. It will always be available at ${slug}`;
-  const system_message_timestamp =
-    messages.find((m) => m.type === "system")?.timestamp || new Date();
-  const user_messages = messages.filter((m) => m.type === "user");
+  const system_message = `Welcome to your stash. It will always be available at ${slug}`;
+  const system_message_timestamp = new Date();
+  const user_messages = messages;
   return (
     <ScrollArea className="flex-1 p-4">
       {loading ? (
