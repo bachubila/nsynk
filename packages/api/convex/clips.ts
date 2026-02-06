@@ -1,7 +1,7 @@
 import { v, ConvexError } from "convex/values";
-import { mutation } from "./_generated/server";
+import { mutation, query } from "./_generated/server";
 
-export const get_by_slug = mutation({
+export const get_by_slug = query({
   args: {
     slug: v.string(),
     caller_device_id: v.string(),
@@ -12,10 +12,12 @@ export const get_by_slug = mutation({
       .withIndex("by_slug", (q) => q.eq("slug", args.slug))
       .first();
 
-    if (!slug) throw new ConvexError("SLUG_NOT_FOUND");
+    if (!slug) {
+      return {error: "SLUG_NOT_FOUND", res: null}
+    }
 
     const stash = await ctx.db.get(slug.stash_id);
-    if (!stash) throw new ConvexError("STASH_MISSING");
+    if (!stash){ return { error: "STASH_MISSING", res: null}}
 
     const clips = await ctx.db
       .query("clip_items")
@@ -24,13 +26,25 @@ export const get_by_slug = mutation({
 
     const isVisitor = stash.owner_device_id !== args.caller_device_id;
 
-    if (stash.one_time && isVisitor) {
-      await ctx.db.delete(slug._id);
-      await ctx.db.delete(stash._id);
-      await Promise.all(clips.map((c) => ctx.db.delete(c._id)));
+    const res =  { ...stash, slug, clips, isVisitor };
+    return {
+      error: null,
+      res
     }
+  },
+});
 
-    return { ...stash, slug: slug.slug, clips };
+export const delete_stash = mutation({
+  args: {
+    stash_id: v.id("stashes"),
+    slug_id: v.id("slugs"),
+    clip_ids: v.array(v.id("clip_items")),
+  },
+  handler: async (ctx, { stash_id, slug_id, clip_ids }) => {
+    await ctx.db.delete(stash_id);
+    await ctx.db.delete(slug_id);
+    await Promise.all(clip_ids.map((id) => ctx.db.delete(id)));
+    return { success: true };
   },
 });
 

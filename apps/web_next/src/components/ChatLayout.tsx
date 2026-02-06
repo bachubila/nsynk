@@ -166,7 +166,7 @@ export function ChatLayout({ children, className = "" }: ChatLayoutProps) {
         </div>
 
         {/* Mobile Sidebar */}
-        <Sheet>
+        {/*<Sheet>
           <SheetTrigger asChild>
             <Button variant="ghost" size="icon" className="md:hidden">
               <Menu className="h-4 w-4" />
@@ -175,7 +175,7 @@ export function ChatLayout({ children, className = "" }: ChatLayoutProps) {
           <SheetContent side="left" className="w-80 p-0">
             <SidebarContent />
           </SheetContent>
-        </Sheet>
+        </Sheet>*/}
 
         <SidebarInset className={`flex flex-1 flex-col ${className}`}>
           <header className="bg-background flex h-[60px] items-center gap-2 border-b p-4">

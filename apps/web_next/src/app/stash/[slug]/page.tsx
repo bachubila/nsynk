@@ -6,7 +6,7 @@ import { api, types, type Id } from "@nsynk/api";
 import { useParams, useRouter } from "next/navigation";
 import { ChatMessages } from "@/components/ChatMessages";
 import { ChatInput } from "@/components/ChatInput";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { ConvexError } from "convex/values";
 
@@ -14,38 +14,44 @@ export default function StashPage() {
   const { device, loading: deviceLoading } = useDevice();
   const params = useParams();
   const slug = params.slug as string;
-  const get_stash = useMutation(api.clips.get_by_slug);
+  const delete_stash = useMutation(api.clips.delete_stash);
+  const stash_result = useQuery(api.clips.get_by_slug, {
+    slug,
+    caller_device_id: device ? device.deviceId : "skip",
+  });
   const create_clip = useMutation(api.clips.create_clip);
-  const [stash, setStash] = useState<types.StashWithClips | null>(null);
-  const [loading_stash, setLoadingStash] = useState(true);
   const [loading, setIsLoading] = useState(false);
   const router = useRouter();
 
+  const didHandleOneTime = useRef(false);
+
   useEffect(() => {
-    const fetchStash = async () => {
-      if (!device) return;
-      await get_stash({
-        slug,
-        caller_device_id: device.deviceId,
+    if (didHandleOneTime.current) return;
+
+    const stash = stash_result?.res;
+    if (!stash) return;
+
+    if (stash.isVisitor && stash.one_time) {
+      didHandleOneTime.current = true;
+
+      // cache first
+      sessionStorage.setItem("one_time_stash", JSON.stringify(stash));
+
+      const clip_ids = stash.clips.map((clip) => clip._id);
+
+      delete_stash({
+        clip_ids,
+        stash_id: stash._id,
+        slug_id: stash.slug._id,
       })
-        .then((data) => {
-          setStash(data);
-          setLoadingStash(false);
-        })
-        .catch((e) => {
-          if (e instanceof ConvexError) {
-            toast.error(String(e.data));
-          } else if (e instanceof Error) {
-            toast.error("Failed to load stash");
-          } else {
-            toast.error("Unknown error occurred");
-          }
-          setLoadingStash(false);
-          router.push("/stash");
+        .catch(() => {})
+        .finally(() => {
+          router.replace("/one_time");
         });
-    };
-    fetchStash();
-  }, [get_stash, slug, device, router]);
+    } else {
+      return;
+    }
+  }, [stash_result, delete_stash, router]);
 
   if (deviceLoading) {
     return (
@@ -63,7 +69,7 @@ export default function StashPage() {
     );
   }
 
-  if (loading_stash) {
+  if (stash_result === undefined) {
     return (
       <div className="flex h-full items-center justify-center">
         <div className="text-muted-foreground">Loading stash...</div>
@@ -71,15 +77,20 @@ export default function StashPage() {
     );
   }
 
-  if (stash === null) {
+  const { error, res: stash } = stash_result;
+
+  if (error || !stash) {
     return (
       <div className="flex h-full items-center justify-center">
-        <div className="text-destructive">Stash not found</div>
+        <div className="text-destructive font-bold">
+          Stash not found: {error}
+        </div>
       </div>
     );
   }
 
   const handleSend = async (message: string) => {
+    if (stash.isVisitor) return;
     setIsLoading(true);
 
     await create_clip({
@@ -91,11 +102,6 @@ export default function StashPage() {
     })
       .then(async (res) => {
         toast.success("Message sent!");
-        const stash = await get_stash({
-          slug,
-          caller_device_id: device.deviceId,
-        });
-        setStash(stash);
       })
       .catch((error) => {
         if (error instanceof ConvexError) {
@@ -129,11 +135,22 @@ export default function StashPage() {
           emptyMessage="This stash is empty. Add your first clip to get started!"
         />
       </div>
-      <ChatInput
-        placeholder="Type your message..."
-        disabled={loading}
-        onSend={handleSend}
-      />
+      {stash.isVisitor ? (
+        <p className="text-muted-foreground my-2 text-center text-sm">
+          You are viewing this stash as a visitor. You can't send messages.
+        </p>
+      ) : stash.clips.length < 2 ? (
+        <ChatInput
+          placeholder="Type your message..."
+          disabled={loading}
+          onSend={handleSend}
+        />
+      ) : (
+        <p className="text-muted-foreground my-2 text-center text-sm">
+          You are viewing a one time stash, you cannot edit it. but you can
+          share it via the url!
+        </p>
+      )}
     </div>
   );
 }
