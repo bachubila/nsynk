@@ -1,0 +1,31 @@
+{
+  "name": "@nsynk/cli",
+  "version": "1.0.0",
+  "description": "CLI for nsynk clipboard synchronization",
+  "main": "src/index.ts",
+  "type": "module",
+  "bin": {
+    "nsynk": "./bin/nsynk"
+  },
+  "scripts": {
+    "build": "bun build src/index.ts --outdir dist --target bun",
+    "dev": "bun run src/index.ts",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@inquirer/prompts": "^8.2.0",
+    "@nsynk/api": "workspace:*",
+    "chalk": "^5.3.0",
+    "commander": "^12.0.0",
+    "detect-port": "^2.1.0",
+    "inquirer": "^10.0.0",
+    "open": "^10.0.0",
+    "ora": "^8.0.0"
+  },
+  "devDependencies": {
+    "@types/inquirer": "^9.0.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "private": true
+}

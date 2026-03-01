@@ -10,6 +10,7 @@
 
 import type * as clips from "../clips.js";
 import type * as devices from "../devices.js";
+import type * as http from "../http.js";
 import type * as stash from "../stash.js";
 import type * as types from "../types.js";
 
@@ -22,6 +23,7 @@ import type {
 declare const fullApi: ApiFromModules<{
   clips: typeof clips;
   devices: typeof devices;
+  http: typeof http;
   stash: typeof stash;
   types: typeof types;
 }>;

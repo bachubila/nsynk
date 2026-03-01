@@ -11,7 +11,9 @@
     "build": "turbo run build",
     "dev": "turbo run dev --ui tui",
     "lint": "turbo run lint",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\""
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "cli": "bun run apps/cli/src/index.ts",
+    "install-cli": "bun install --cwd apps/cli && chmod +x apps/cli/bin/nsynk"
   },
   "dependencies": {
     "turbo": "^2.8.1"

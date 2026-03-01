@@ -47,6 +47,19 @@ export const create_stash = mutation({
   },
 });
 
+export const get_device = query({
+  args: {
+    device_id: v.string(),
+  },
+  handler: async (ctx, { device_id }) => {
+    const device = await ctx.db
+      .query("devices")
+      .withIndex("by_device", (q) => q.eq("device_id", device_id))
+      .first();
+    return device;
+  },
+});
+
 export const get_all_stashes_with_slug = query({
   args: {
     device_id: v.string(),
